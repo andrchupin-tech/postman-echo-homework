@@ -10,14 +10,10 @@ dependencies {
     // Библиотека для отправки запросов
     testImplementation 'io.rest-assured:rest-assured:5.5.0'
 
-    // API для написания тестов (аннотации @Test)
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.2'
-
-    // ДВИЖОК, который запускает тесты. Именно его не хватало!
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.2'
+    // Готовая сборка JUnit 5 (включает в себя и API, и Engine)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
 }
 
-// Эта настройка говорит Gradle использовать JUnit 5 (Platform)
 test {
     useJUnitPlatform()
 }
