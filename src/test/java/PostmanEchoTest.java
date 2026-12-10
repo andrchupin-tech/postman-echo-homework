@@ -15,6 +15,6 @@ public class PostmanEchoTest {
                 .post("/post")
                 .then()
                 .statusCode(200)
-                .body("wrong data", equalTo("some data")); // <-- наша проверка JSONPath
+                .body("data", equalTo("some data")); // <-- наша проверка JSONPath
     }
 }
