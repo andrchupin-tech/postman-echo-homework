@@ -10,8 +10,14 @@ dependencies {
     // Библиотека для отправки запросов
     testImplementation 'io.rest-assured:rest-assured:5.5.0'
 
-    // Готовая сборка JUnit 5 (включает в себя и API, и Engine)
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    // Используем BOM для управления версиями JUnit
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+
+    // Агрегированная зависимость JUnit 5 (включает API и Engine)
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    // КРИТИЧЕСКИ ВАЖНО для Gradle 9: явно добавляем Launcher
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 test {
